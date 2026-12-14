@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditya Subarna — Independent App Developer</title>
+<meta name="claude:search" content="Website portfolio pribadi seorang independent mobile app developer. Pengunjung melihat nama besar di hero, daftar karya, layanan, dan tombol kontak Instagram. Tampilan gelap, minimalis, tipografi kondensed besar.">
+<meta name="description" content="Aditya Subarna — independent mobile app developer. Ubah ide jadi app yang siap di-launch. No agency. No middleman. Just clean mobile apps.">
+<meta property="og:title" content="Aditya Subarna — Independent App Developer">
+<meta property="og:description" content="Ubah ide jadi app yang siap di-launch. No agency. No middleman. Just clean mobile apps.">
+<meta property="og:image" content="assets/aditya-bw.jpg">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0e0e;--ink:#f2f2f0;--mute:#8a8a86;--line:#262624;--pad:clamp(16px,3vw,36px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.small{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.02em;line-height:1.35}
+.mute{color:var(--mute)}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px var(--pad);mix-blend-mode:difference}
+nav .links{display:flex;gap:22px}
+nav .links a:hover{opacity:.6}
+nav .yr{justify-self:end}
+
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:90px var(--pad) 40px;overflow:hidden}
+.hero .photo{position:absolute;left:50%;top:52%;width:min(34vw,380px);aspect-ratio:535/771;transform:translate(-50%,-50%);object-fit:cover;filter:grayscale(1) contrast(1.05);opacity:.9}
+.hero h1{position:relative;z-index:2;margin:0;font:500 clamp(56px,12vw,200px)/.86 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;text-align:center;letter-spacing:-.01em;mix-blend-mode:difference;pointer-events:none}
+.hero .tag{position:absolute;z-index:3;left:0;right:0;bottom:36px;text-align:center}
+
+section{padding:clamp(80px,12vw,160px) var(--pad)}
+h2{margin:0 0 clamp(28px,4vw,48px);font:500 clamp(40px,6vw,76px)/1.02 Inter,sans-serif;letter-spacing:-.035em}
+
+.work{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:start}
+.card{cursor:none}
+.card .img{overflow:hidden;background:#000}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.04)}
+.card h3{margin:14px 0 2px;font-size:clamp(17px,1.6vw,21px);font-weight:500;letter-spacing:-.02em}
+.c1{grid-column:1/5}.c1 .img{aspect-ratio:4/3}
+.c2{grid-column:6/13}.c2 .img{aspect-ratio:3/2}
+.c3{grid-column:1/8;margin-top:clamp(40px,8vw,120px)}.c3 .img{aspect-ratio:3/2}
+.c4{grid-column:9/13;margin-top:clamp(40px,8vw,120px)}.c4 .img{aspect-ratio:4/3}
+.note{margin-top:48px;text-align:center}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;transition:transform .2s}
+.pill:hover{transform:scale(1.05)}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.about h2{font-size:clamp(36px,4.5vw,60px);line-height:.98;margin-bottom:28px}
+.about p{max-width:60ch;margin:0 0 16px;color:#cfcfcb}
+.about .pic{aspect-ratio:6/7;object-fit:cover;width:100%;max-width:320px;justify-self:start}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-top:28px;border-top:1px solid var(--line)}
+.cols ul{list-style:none;margin:12px 0 0;padding:0}
+.cols li{padding:5px 0}
+.cols li b{font-weight:600}
+
+.talk{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding-bottom:28px}
+.talk .big{display:grid;place-items:center;text-align:center;gap:28px}
+.talk h2{font-size:clamp(44px,7vw,110px);line-height:.9;margin:0}
+.talk .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.store{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;border:1px solid #4a4a46;border-radius:12px;font-weight:600;font-size:17px;line-height:1.1;text-align:left}
+.store small{display:block;font-size:11px;font-weight:500;color:var(--mute)}
+.ghost{background:transparent;color:var(--ink);border:1px solid #4a4a46}
+footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:end}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a:hover{opacity:.6}
+footer .like{justify-self:end;text-align:right;font-size:clamp(16px,1.4vw,20px);font-weight:500;line-height:1.15}
+
+.cursor{position:fixed;z-index:30;left:0;top:0;width:72px;height:72px;margin:-36px 0 0 -36px;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center;pointer-events:none;transform:scale(0);transition:transform .25s;mix-blend-mode:difference}
+.cursor.on{transform:scale(1)}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:800px){
+  nav{grid-template-columns:1fr auto}nav .yr{display:none}
+  .hero .photo{width:min(62vw,320px);top:50%}
+  .c1,.c2,.c3,.c4{grid-column:1/-1;margin-top:0}
+  .about{grid-template-columns:1fr}.about .pic{justify-self:start;max-width:260px}
+  .cols{grid-template-columns:1fr 1fr}
+  footer{grid-template-columns:1fr 1fr}footer .like{grid-column:1/-1;justify-self:start;text-align:left}
+  .card{cursor:pointer}
+}
+@media(max-width:480px){nav .role{display:none}nav{grid-template-columns:1fr}nav .links{justify-self:center}}
+@media(pointer:coarse){.cursor{display:none}.card{cursor:pointer}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="small role">Independent App Developer</span>
+  <div class="links small"><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <span class="small yr">©2026</span>
+</nav>
+
+<header class="hero" id="hero">
+  <img class="photo" src="assets/aditya-bw.jpg" alt="Aditya Subarna">
+  <h1>Aditya Subarna</h1>
+  <p class="tag small">Ubah ide jadi app yang siap di-launch.<br>No agency. No middleman. Just clean mobile apps.</p>
+</header>
+
+
+<section id="about">
+  <div class="cols rv">
+    <div><span class="small mute">Services</span><ul id="svc"></ul></div>
+    <div><span class="small mute">How I work</span><ul id="flow"></ul></div>
+    <div><span class="small mute">Stack</span><ul id="stack"></ul></div>
+  </div>
+</section>
+
+<section class="talk" id="contact">
+  <div class="big">
+    <h2 class="rv">Start your app.</h2>
+    <p class="small mute rv">Ceritakan ide app kamu. Free konsultasi, no strings attached.</p>
+    <div class="stores rv" aria-label="Rilis ke App Store dan Google Play">
+      <span class="store"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Rilis ke</small>App Store</span></span>
+      <span class="store"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Rilis ke</small>Google Play</span></span>
+    </div>
+    <div class="btns rv">
+      <a class="pill" id="ig" href="https://instagram.com/adityasub14" target="_blank" rel="noopener">Direct Message</a>
+      <a class="pill ghost" href="https://github.com/adityasub14" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <footer>
+    <ul class="small" id="soc"></ul>
+    <div class="small mute">Aditya Subarna<br>Indonesia<br><br>©2026 gunungkebun.com</div>
+  </footer>
+</section>
+
+<div class="cursor" id="cur" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+
+<script>
+{
+// ===== Ganti data di sini =====
+const CONTACT = {
+  ig: 'https://instagram.com/adityasub14',
+  github: 'https://github.com/adityasub14'
+};
+const WORK = [
+  {t:'Project 01', k:'Mobile App · In progress', img:'assets/in-progress.jpg', url:'#contact'},
+  {t:'Project 02', k:'Mobile App · In progress', img:'assets/in-progress.jpg', url:'#contact'}
+];
+const SERVICES = [['Mobile App','Android & iOS, utama'],['Backend & API','Server, database, integrasi'],['App Security','Basic security testing & hardening']];
+const FLOW = ['Discovery & scope','UI/UX design','Development','Testing & launch','Maintenance & update'];
+const STACK = ['Flutter · Dart','React · Next.js','Node.js · TypeScript','SQL · PostgreSQL','Docker','Kali Linux · security tools'];
+// ==============================
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('#svc').innerHTML = SERVICES.map(([a,b]) => `<li><b>${esc(a)}</b> <span class="mute">${esc(b)}</span></li>`).join('');
+$('#flow').innerHTML = FLOW.map(f => `<li>${esc(f)}</li>`).join('');
+$('#stack').innerHTML = STACK.map(f => `<li>${esc(f)}</li>`).join('');
+
+const soc = [['Instagram',CONTACT.ig],['GitHub',CONTACT.github]];
+$('#soc').innerHTML = soc.map(([n,u]) => `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>` : `${n} <span class="mute">(menyusul)</span>`}</li>`).join('');
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// Arrow cursor on project cards (desktop only)
+if (fine && !reduce) {
+  const cur = $('#cur');
+  addEventListener('mousemove', e => { cur.style.translate = `${e.clientX}px ${e.clientY}px`; });
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('mouseenter', () => cur.classList.add('on'));
+    c.addEventListener('mouseleave', () => cur.classList.remove('on'));
+  });
+}
+}
+</script>
+</body>
+</html>
