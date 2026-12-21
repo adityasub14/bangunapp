@@ -7,7 +7,7 @@
 <meta name="description" content="Aditya Subarna — independent mobile app developer. Ubah ide jadi app yang siap di-launch. No agency. No middleman. Just clean mobile apps.">
 <meta property="og:title" content="Aditya Subarna — Independent App Developer">
 <meta property="og:description" content="Ubah ide jadi app yang siap di-launch. No agency. No middleman. Just clean mobile apps.">
-<meta property="og:image" content="assets/aditya-studio.jpg">
+<meta property="og:image" content="assets/aditya-hero.jpg">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,6 +53,8 @@ nav .tools{justify-self:end;display:flex;align-items:center;gap:12px}
 .hero{position:relative;min-height:100svh;padding:80px var(--pad) 40px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);align-items:end;gap:32px}
 .hero .ph{position:relative;margin:0 0 26px;width:min(270px,calc((100svh - 330px) * .8),72vw);padding:7px;border-radius:30px;background:linear-gradient(160deg,#2a2a28,#0b0b0a);border:1px solid #3a3a37;box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 30px 60px rgba(0,0,0,.55),0 0 70px color-mix(in srgb,var(--ink) 10%,transparent);transform:perspective(900px) rotateY(8deg) rotateX(2deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .hero .ph:hover{transform:perspective(900px) rotateY(0) rotateX(0)}
+@media(hover:none){.hero .ph{animation:fl 6s ease-in-out infinite}}
+@keyframes fl{0%,100%{transform:perspective(900px) rotateY(8deg) rotateX(2deg) translateY(0)}50%{transform:perspective(900px) rotateY(-6deg) rotateX(1deg) translateY(-6px)}}
 .hero .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:23px}
 .hero .ph figcaption{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(14,14,14,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);color:#f2f2f0;font:500 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .hero .ph figcaption span{display:inline-flex;align-items:center;gap:7px}
@@ -206,7 +208,6 @@ footer .end{justify-self:end;text-align:right}
   form.cd{grid-template-columns:1fr}
   .badge{width:168px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}#loader{display:none}}
 </style>
 </head>
 <body>
@@ -229,7 +230,7 @@ footer .end{justify-self:end;text-align:right}
 
 <header class="hero" id="hero">
   <div class="l">
-    <figure class="ph"><img src="assets/aditya-studio.jpg" alt="Foto Aditya" width="800" height="1200" fetchpriority="high"><figcaption><span><i class="dot"></i><span data-en="Open for projects">Open for projects</span></span><em>2026</em></figcaption></figure>
+    <figure class="ph"><img src="assets/aditya-hero.jpg" alt="Foto Aditya" width="800" height="1244" fetchpriority="high"><figcaption><span><i class="dot"></i><span data-en="Open for projects">Open for projects</span></span><em>2026</em></figcaption></figure>
     <p class="hi">Hi, I'm <b>Aditya</b></p>
     <h1><span class="rot" id="rot" aria-live="off"><span class="on">Mobile App<br>Developer</span><span>Full Stack<br>Developer</span><span>Ship your<br>app.</span></span></h1>
   </div>
@@ -385,7 +386,7 @@ setMode('dark'); // always open in dark mode
 $('#lang').addEventListener('click', () => setLang(root.lang === 'en' ? 'id' : 'en'));
 $('#mode').addEventListener('click', () => setMode(root.dataset.mode === 'light' ? 'dark' : 'light'));
 
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = false; // animasi selalu jalan, juga di HP dengan mode hemat animasi
 
 // Preloader 0 -> 100%
 const loader = $('#loader');
