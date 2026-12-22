@@ -92,6 +92,7 @@ nav .tools{justify-self:end;display:flex;align-items:center;gap:12px}
 .sl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,transparent 35%,rgba(0,0,0,.55) 100%)}
 .sl .bw{position:absolute;z-index:3;left:26px;top:50%;margin:0;font:500 clamp(48px,11vw,150px)/.8 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em;color:rgba(255,255,255,.88);transform:translate(12%,-50%) skewX(-12deg);opacity:0;white-space:nowrap;text-shadow:0 8px 40px rgba(0,0,0,.45)}
 .sl.on .bw{animation:word 6.2s cubic-bezier(.2,.8,.2,1) forwards}
+@media(max-width:600px){.sl .bw.up{top:24%}}
 @keyframes word{0%{opacity:0;transform:translate(14%,-50%) skewX(-12deg)}18%{opacity:1}100%{opacity:1;transform:translate(0,-50%) skewX(-12deg)}}
 .sl figcaption{position:absolute;z-index:3;left:18px;bottom:16px;color:#fff;font-size:14px;font-weight:600;line-height:1.25;opacity:0;transform:translateY(8px);transition:opacity .6s .5s,transform .6s .5s}
 .sl figcaption span{display:block;font:400 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
@@ -253,11 +254,12 @@ footer .end{justify-self:end;text-align:right}
     <p class="tag"><span data-en="Turn your idea into a launch-ready app,">Ubah ide jadi app yang siap di-launch,</span> no agency, no middleman, just clean mobile apps</p>
     <p style="margin:0"><span class="scroll"><i></i><span data-en="Scroll to explore">Scroll untuk lihat</span></span></p>
   </div>
-  <div class="show" id="show" aria-label="Lukisan Vincent van Gogh">
+  <div class="show" id="show" aria-label="Lukisan Vincent van Gogh dan Marcus Stone">
     <figure class="sl on" style="--o:40% 30%"><img src="assets/paint-1.jpg" alt="The Starry Night karya Vincent van Gogh" width="600" height="800"><p class="bw" aria-hidden="true">Design</p><figcaption>The Starry Night<span>Vincent van Gogh · 1889</span></figcaption></figure>
     <figure class="sl" style="--o:45% 70%"><img src="assets/paint-2.jpg" alt="Café Terrace at Night karya Vincent van Gogh" width="600" height="800" loading="lazy"><p class="bw" aria-hidden="true">Develop</p><figcaption>Café Terrace at Night<span>Vincent van Gogh · 1888</span></figcaption></figure>
     <figure class="sl" style="--o:55% 40%"><img src="assets/paint-3.jpg" alt="Almond Blossom karya Vincent van Gogh" width="600" height="800" loading="lazy"><p class="bw" aria-hidden="true">Ship</p><figcaption>Almond Blossom<span>Vincent van Gogh · 1890</span></figcaption></figure>
-    <div class="bars" aria-hidden="true"><i class="on"><b></b></i><i><b></b></i><i><b></b></i></div>
+    <figure class="sl" style="--o:55% 62%"><img src="assets/paint-4.jpg" alt="The Royal Nursery in 1538 karya Marcus Stone" width="930" height="597" loading="lazy" style="object-position:52% 68%"><p class="bw up" aria-hidden="true">Grow</p><figcaption>The Royal Nursery in 1538<span>Marcus Stone · 1871</span></figcaption></figure>
+    <div class="bars" aria-hidden="true"><i class="on"><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
   </div>
 </header>
 
