@@ -44,7 +44,7 @@ nav .links a{opacity:.75}nav .links a:hover{opacity:1}
 nav .tools{justify-self:end;display:flex;align-items:center;gap:12px}
 .tbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:32px;padding:0 10px;border:1px solid var(--bd);border-radius:99px;background:transparent;color:var(--ink);font:600 11px/1 Inter,sans-serif;letter-spacing:.03em;cursor:pointer}
 .tbtn:hover{border-color:var(--ink)}
-.tbtn:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .tbtn .off{color:var(--mute)}
 .tbtn svg{width:15px;height:15px}
 :root[data-mode=light] .sun,:root:not([data-mode=light]) .moon{display:none}
@@ -154,21 +154,13 @@ h2 em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:
 /* ---------- Contact ---------- */
 .talk{max-width:1180px}
 .talk h2{font-size:clamp(28px,3.4vw,44px)}
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;margin-top:8px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr);max-width:560px;margin:8px auto 0}
 .term{display:flex;flex-direction:column;gap:14px}
 .term .bar{display:flex;gap:6px}.term .bar i{width:9px;height:9px;border-radius:50%;background:var(--bd)}
 .term h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
 .term p{margin:0;font-size:13px;color:var(--mute)}
 .code{margin-top:auto;padding:12px;border-radius:9px;background:var(--bg);border:1px solid var(--line);font:400 12px/1.7 var(--mono);color:var(--mute)}
 .code b{color:var(--ink);font-weight:400}.code .s{color:var(--ok)}
-form.cd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-form .full{grid-column:1/-1}
-label{display:block;margin-bottom:5px;font:500 10px/1 var(--mono);color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:400 14px/1.4 Inter,sans-serif}
-textarea{min-height:92px;resize:vertical}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font:600 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transition:transform .2s}
-.btn:hover{transform:scale(1.03)}
-.fnote{align-self:center;font-size:12px;color:var(--mute)}
 .stores{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
 .store{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border:1px solid var(--bd);border-radius:12px;font-weight:600;font-size:15px;line-height:1.1;text-align:left}
 .store small{display:block;font-size:10px;font-weight:500;color:var(--mute)}
@@ -204,7 +196,6 @@ footer .end{justify-self:end;text-align:right}
   .road::-webkit-scrollbar{display:none}
   .road .cd{flex:0 0 62%;scroll-snap-align:start}
   .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.facts .cd{padding:10px}
-  form.cd{grid-template-columns:1fr}
   .badge{width:168px}
 }
 </style>
@@ -303,16 +294,9 @@ footer .end{justify-self:end;text-align:right}
     <div class="cd term">
       <div class="bar"><i></i><i></i><i></i></div>
       <h3 data-en="Got an app idea? Let's make it real">Punya ide app? Gas, kita wujudin bareng</h3>
-      <p data-en="Drop a quick brief, it gets copied and your Instagram DM opens, just paste and send">Drop brief singkat di sini, pesanmu langsung kesalin dan DM Instagram kebuka, tinggal paste, beres</p>
+      <p data-en="Tell me your app idea on Instagram, we'll chat it through first, free">Ceritain ide app kamu lewat Instagram, kita ngobrol santai dulu, gratis</p>
       <div class="code"><b>status</b>: <span class="s">"<span data-en="booking new projects">lagi buka slot project</span>"</span><br><b>focus</b>: "mobile app"<br><b>channel</b>: "Instagram DM"</div>
     </div>
-    <form class="cd" id="brief">
-      <div><label for="fn" data-en="Name">Nama</label><input id="fn" name="n" autocomplete="name" required></div>
-      <div><label for="ft" data-en="App type">Jenis app</label><select id="ft" name="t"><option>Mobile App (Android & iOS)</option><option>Mobile App + Backend</option><option>Backend & API</option><option>App Security check</option><option data-en="Not sure yet">Belum tahu</option></select></div>
-      <div class="full"><label for="fi" data-en="Your idea">Ide kamu</label><textarea id="fi" name="i" required></textarea></div>
-      <button class="btn" type="submit"><span data-en="Send via Instagram DM">Kirim via DM Instagram</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
-      <span class="fnote" id="fnote" aria-live="polite"></span>
-    </form>
   </div>
   <div class="stores rv" aria-label="Rilis ke App Store dan Google Play">
     <span class="store"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small data-en="Release on">Rilis ke</small>App Store</span></span>
@@ -440,21 +424,6 @@ if (!reduce) {
   lan.addEventListener('pointerleave', () => { lan.style.transition = 'transform .8s cubic-bezier(.3,1.6,.5,1)'; lan.style.transform = 'rotate(0deg)'; setTimeout(() => { lan.style.animation = ''; lan.style.transform = ''; }, 800); });
 }
 
-// Brief form -> copy text + open Instagram DM
-$('#brief').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target, en = root.lang === 'en';
-  const msg = (en ? 'Hi Aditya! I want to build an app' : 'Halo Aditya! Saya mau bikin app') +
-    `\n${en?'Name':'Nama'}: ${f.n.value.trim()}\n${en?'Type':'Jenis'}: ${f.t.value}\n${en?'Idea':'Ide'}: ${f.i.value.trim()}`;
-  const dm = 'https://ig.me/m/adityasub14';
-  const copied = navigator.clipboard ? navigator.clipboard.writeText(msg).then(() => true, () => false) : Promise.resolve(false);
-  window.open(dm, '_blank', 'noopener');
-  const ok = await copied;
-  const note = $('#fnote');
-  note.textContent = ok ? (en ? 'Copied! Paste it in the DM, ' : 'Tersalin! Tinggal paste di DM, ') : '';
-  const l = document.createElement('a'); l.href = dm; l.target = '_blank'; l.rel = 'noopener'; l.style.textDecoration = 'underline';
-  l.textContent = en ? 'Open Instagram DM' : 'Buka DM Instagram'; note.append(l);
-});
 }
 </script>
 </body>
