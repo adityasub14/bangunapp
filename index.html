@@ -166,6 +166,7 @@ h2 em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:
 /* ---------- Projects ---------- */
 .prj{display:grid;gap:12px;max-width:860px;margin:0 auto}
 .prj .cd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px;align-items:center;padding:20px}
+.prj .stt{display:inline-block;margin-bottom:12px;padding:5px 9px;border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:99px;color:var(--acc);font:500 11px/1 var(--mono)}
 .prj h3{margin:0 0 6px;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .prj p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -378,9 +379,9 @@ const SERVICES = [
   ['Backend & API','Server, database, integrasi, dan admin panel sederhana','Server, database, integrations and simple admin panels','server'],
   ['App Security','Basic security testing & hardening sebelum app rilis','Basic security testing & hardening before launch','shield']
 ];
-// Project: nama, deskripsi ID, deskripsi EN, daftar gambar [file, alt]
+// Project: nama, status ID, status EN, deskripsi ID, deskripsi EN, daftar gambar [file, alt]
 const PROJECTS = [
-  {name:'Ojekbe', id:'App ojek online, pesan ojek, pantau perjalanan lewat peta, dan cek promo di satu tempat', en:'An online motorcycle taxi app, book a ride, follow the trip on a map and check promos in one place',
+  {name:'Ojekbe', st:'Menuju rilis', stEn:'Pre-release', id:'App ojek online, pesan ojek, pantau perjalanan lewat peta, dan cek promo di satu tempat', en:'An online motorcycle taxi app, book a ride, follow the trip on a map and check promos in one place',
    shots:[['assets/ojekbe-1.jpg','Layar pembuka app Ojekbe'],['assets/ojekbe-2.jpg','Layar pesan ojek dengan peta di app Ojekbe'],['assets/ojekbe-3.jpg','Layar beranda app Ojekbe']]}
 ];
 const FLOW = [
@@ -403,7 +404,7 @@ const ICON = {
 };
 
 $('#svc').innerHTML = SERVICES.map(([a,b,c,i],n) => `<article class="cd rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</svg></span><h3>${esc(a)}</h3><p data-en="${esc(c)}">${esc(b)}</p></article>`).join('');
-$('#prj').innerHTML = PROJECTS.map(p => `<article class="cd rv"><div class="tx"><h3>${esc(p.name)}</h3><p data-en="${esc(p.en)}">${esc(p.id)}</p></div><div class="shots">${p.shots.map(([f,a]) => `<img src="${esc(f)}" alt="${esc(a)}" width="630" height="1120" loading="lazy">`).join('')}</div></article>`).join('');
+$('#prj').innerHTML = PROJECTS.map(p => `<article class="cd rv"><div class="tx">${p.st ? `<span class="stt" data-en="${esc(p.stEn)}">${esc(p.st)}</span>` : ''}<h3>${esc(p.name)}</h3><p data-en="${esc(p.en)}">${esc(p.id)}</p></div><div class="shots">${p.shots.map(([f,a]) => `<img src="${esc(f)}" alt="${esc(a)}" width="630" height="1120" loading="lazy">`).join('')}</div></article>`).join('');
 $('#flow').innerHTML = FLOW.map(([a,b,c],n) => `<article class="cd"><span class="k" aria-hidden="true"></span><h3>${esc(a)}</h3><p data-en="${esc(c)}">${esc(b)}</p></article>`).join('');
 $('#chips').innerHTML = STACK.map(([t,c]) => `<span class="chip"${c?` style="--c:${c}"`:''}>${esc(t)}</span>`).join('');
 const band = BAND.map(t => `<span>${esc(t)}</span>`).join('');
