@@ -163,6 +163,15 @@ h2 em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:
 .svc h3{margin:0 0 4px;padding-top:18px;font-size:15px;font-weight:600;letter-spacing:-.01em}
 .svc p{margin:0;font-size:13px;color:var(--mute);line-height:1.45}
 
+/* ---------- Projects ---------- */
+.prj{display:grid;gap:12px;max-width:860px;margin:0 auto}
+.prj .cd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px;align-items:center;padding:20px}
+.prj h3{margin:0 0 6px;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.prj p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shots img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.shots img:hover{transform:translateY(-6px)}
+
 /* ---------- Roadmap ---------- */
 .road{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .road::before{content:"";position:absolute;left:4%;right:4%;top:21px;height:1px;background:repeating-linear-gradient(90deg,var(--bd) 0 6px,transparent 6px 12px)}
@@ -202,6 +211,7 @@ footer .end{justify-self:end;text-align:right}
 
 @media(max-width:1000px){
   .road{grid-template-columns:repeat(3,minmax(0,1fr))}.road::before{display:none}
+  nav{column-gap:20px}nav .links{gap:14px}
 }
 @media(max-width:800px){
   nav{grid-template-columns:1fr auto auto;gap:18px}nav .yr{display:none}
@@ -218,6 +228,11 @@ footer .end{justify-self:end;text-align:right}
   .hero h1{font-size:clamp(28px,8.6vw,40px)}
   .mq{height:96px}
   .svc{grid-template-columns:1fr}.svc .cd{min-height:0}
+  .prj .cd{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px 0 18px}
+  .prj .tx{padding:0 18px}
+  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:0 18px;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shots img{flex:0 0 58%;width:58%;scroll-snap-align:start}
   .road{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding:4px var(--pad) 10px;scrollbar-width:none}
   .road::-webkit-scrollbar{display:none}
   .road .cd{flex:0 0 62%;scroll-snap-align:start}
@@ -240,7 +255,7 @@ footer .end{justify-self:end;text-align:right}
 
 <nav id="nav">
   <span class="small role"><b>Independent App Developer</b></span>
-  <div class="links small"><a href="#about">About</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+  <div class="links small"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
   <div class="tools"><button class="tbtn" id="lang" type="button" aria-label="Ganti bahasa / Switch language"><span data-l="id">ID</span>/<span data-l="en">EN</span></button><button class="tbtn" id="mode" type="button" aria-label="Mode gelap / terang"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
 </nav>
 
@@ -301,6 +316,15 @@ footer .end{justify-self:end;text-align:right}
   <div class="svc" id="svc"></div>
 </section>
 
+<section id="projects">
+  <div class="head rv">
+    <span class="eb">Projects</span>
+    <h2>An app I <em>built</em></h2>
+    <p class="lead" data-en="A peek inside, from opening screen to booking">Intip isinya, dari layar pembuka sampai pesan ojek</p>
+  </div>
+  <div class="prj" id="prj"></div>
+</section>
+
 <section id="process">
   <div class="head rv">
     <span class="eb">Roadmap</span>
@@ -354,6 +378,11 @@ const SERVICES = [
   ['Backend & API','Server, database, integrasi, dan admin panel sederhana','Server, database, integrations and simple admin panels','server'],
   ['App Security','Basic security testing & hardening sebelum app rilis','Basic security testing & hardening before launch','shield']
 ];
+// Project: nama, deskripsi ID, deskripsi EN, daftar gambar [file, alt]
+const PROJECTS = [
+  {name:'Ojekbe', id:'App ojek online, pesan ojek, pantau perjalanan lewat peta, dan cek promo di satu tempat', en:'An online motorcycle taxi app, book a ride, follow the trip on a map and check promos in one place',
+   shots:[['assets/ojekbe-1.jpg','Layar pembuka app Ojekbe'],['assets/ojekbe-2.jpg','Layar pesan ojek dengan peta di app Ojekbe'],['assets/ojekbe-3.jpg','Layar beranda app Ojekbe']]}
+];
 const FLOW = [
   ['Discovery & scope','Ngobrol ide, fitur inti, dan target','Talk through the idea, core features and goals'],
   ['UI/UX design','Wireframe dan desain layar utama','Wireframes and key screen designs'],
@@ -374,6 +403,7 @@ const ICON = {
 };
 
 $('#svc').innerHTML = SERVICES.map(([a,b,c,i],n) => `<article class="cd rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</svg></span><h3>${esc(a)}</h3><p data-en="${esc(c)}">${esc(b)}</p></article>`).join('');
+$('#prj').innerHTML = PROJECTS.map(p => `<article class="cd rv"><div class="tx"><h3>${esc(p.name)}</h3><p data-en="${esc(p.en)}">${esc(p.id)}</p></div><div class="shots">${p.shots.map(([f,a]) => `<img src="${esc(f)}" alt="${esc(a)}" width="630" height="1120" loading="lazy">`).join('')}</div></article>`).join('');
 $('#flow').innerHTML = FLOW.map(([a,b,c],n) => `<article class="cd"><span class="k" aria-hidden="true"></span><h3>${esc(a)}</h3><p data-en="${esc(c)}">${esc(b)}</p></article>`).join('');
 $('#chips').innerHTML = STACK.map(([t,c]) => `<span class="chip"${c?` style="--c:${c}"`:''}>${esc(t)}</span>`).join('');
 const band = BAND.map(t => `<span>${esc(t)}</span>`).join('');
