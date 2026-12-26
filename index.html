@@ -76,10 +76,10 @@ nav .tools{justify-self:end;display:flex;align-items:center;gap:12px}
 .hi{margin:0 0 10px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .hi b{color:var(--ink);font-weight:500;border-bottom:1px solid var(--ink);padding-bottom:2px}
 .hero h1{margin:0;font:500 clamp(28px,3.6vw,50px)/.98 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:-.005em}
-.rot{display:block;height:1.96em;overflow:hidden;position:relative}
-.rot span{display:block;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .7s;position:absolute;inset:0}
-.rot span:not(.on){transform:translateY(105%);opacity:0}
-.rot span.out{transform:translateY(-105%);opacity:0}
+.rot{display:grid;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.rot span{grid-area:1/1;opacity:0;transform:translateY(.55em)}
+.rot span.on{opacity:1;transform:none;transition:transform .6s cubic-bezier(.2,.7,.2,1) .26s,opacity .45s .26s}
+.rot span.out{transform:translateY(-.4em);transition:transform .28s ease-in,opacity .24s}
 .hero .tag{margin:0 0 18px;color:color-mix(in srgb,var(--ink) 80%,var(--bg));font-size:14px;line-height:1.5}
 .scroll{display:inline-flex;align-items:center;gap:10px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .scroll i{display:block;width:40px;height:1px;background:var(--mute);position:relative;overflow:hidden}
@@ -435,9 +435,7 @@ const words = [...document.querySelectorAll('#rot span')];
 let wi = 0;
 if (!reduce) setInterval(() => {
   const cur = words[wi]; wi = (wi + 1) % words.length;
-  cur.classList.remove('on'); cur.classList.add('out');
-  words[wi].classList.remove('out'); words[wi].classList.add('on');
-  setTimeout(() => cur.classList.remove('out'), 750);
+  words.forEach((w, i) => { w.className = i === wi ? 'on' : w === cur ? 'out' : ''; });
 }, 2600);
 
 
