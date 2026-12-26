@@ -7,7 +7,17 @@
 <meta name="description" content="Aditya Subarna — independent mobile app developer, ubah ide jadi app yang siap di-launch, no agency, no middleman, just clean mobile apps">
 <meta property="og:title" content="Aditya Subarna — Independent App Developer">
 <meta property="og:description" content="Ubah ide jadi app yang siap di-launch, no agency, no middleman, just clean mobile apps">
-<meta property="og:image" content="assets/aditya-hero.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bangunapp.gunungkebun.com/">
+<meta property="og:image" content="https://bangunapp.gunungkebun.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aditya, mobile app developer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<script>try{if(localStorage.getItem('seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <meta name="theme-color" content="#0e0e0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +37,7 @@ img{display:block;max-width:100%;height:auto}
 /* ---------- Preloader ---------- */
 #loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#2a2630 0%,var(--bg) 65%);transition:opacity .6s,visibility .6s}
 #loader.done{opacity:0;visibility:hidden}
+.seen #loader{display:none}
 #loader .in{text-align:center;width:min(320px,80vw)}
 #loader .nm{font:500 clamp(22px,4vw,30px)/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em}
 #loader .nm span{color:var(--mute)}
@@ -404,10 +415,11 @@ $('#mode').addEventListener('click', () => setMode(root.dataset.mode === 'light'
 
 const reduce = false; // animasi selalu jalan, juga di HP dengan mode hemat animasi
 
-// Preloader 0 -> 100%
+// Preloader 0 -> 100%, hanya di kunjungan pertama
 const loader = $('#loader');
-if (reduce) loader.classList.add('done');
+if (reduce || root.classList.contains('seen')) loader.classList.add('done');
 else {
+  store.set('seen', '1');
   const t0 = performance.now(), D = 1300;
   const tick = now => {
     const p = Math.min(1, (now - t0) / D), v = Math.round((1 - Math.pow(1 - p, 3)) * 100);
